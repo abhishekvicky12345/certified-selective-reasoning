@@ -188,3 +188,34 @@ The camera-ready text says four things the code does not do:
 
 - Rerun: `rerun_with_v2.ipynb`, cell 11, which writes `gsm_hard_stored_precision.csv`.
 - Paper text: `verifier_section_fix_2026-10-22.tex`. Part 1 covers the last sentences of §3.2; part 2 covers "Matching rule" in §4.2 and Limitations, and the Appendix A note.
+
+## 2026-12-03: GSM-Symbolic p2 best-of-8 counted 8 failed judge calls as wrong
+
+**Found by.** A row-by-row check of the Google API run files on 3 Dec 2026.
+
+**What was wrong.**
+- The August GSM-Symbolic judge (`bon8_judge_gsm_symbolic.ipynb`: gemini-3.1-pro-preview, at most 10 judged problems per template) wrote 8 p2 calls that failed with no reply.
+  - 7 were network errors and 1 was a rate limit.
+  - The pids are 0001_00, 0001_12, 0001_25, 0001_31, 0001_38, 0001_41, 0001_42 and 0040_08.
+- Its scorer weights each judged problem by |D_t| / 10 and skips rows without a verdict. So the failed calls counted as judged and wrong.
+- Seven are in template 1, which counted 3 correct of 10 instead of 3 of 3.
+- The p2 summary (`ckpt/bon_gsm_symbolic.json`) also records `n_fallback` 0.
+
+**Numbers** (p2, sampled best-of-8, the August template-stratified estimator; maj8 0.7056 and pass8 0.8864 are unchanged)
+
+| | Best-of-8 | Lift over maj8 | Headroom realised |
+|---|---|---|---|
+| As published | 0.86184 | +15.6 pp | 86.4% |
+| Failed calls left out | 0.87667 | +17.1 pp | 94.6% |
+| After retrying all 8 (3 Dec 2026) | 0.87164 | +16.6 pp | 91.8% |
+
+- The judge picked a correct answer on 5 of the 8 retried problems. Template 1 now counts 8 correct of 10.
+- Main and p1 are unaffected.
+
+**Retry.** `gemini_remaining_work.ipynb`, Part 1, run 3 Dec 2026 12:59–13:02 IST.
+- Before any call, its prompt parity gate passed: 30 of 30 rebuilt August prompts reproduced the input token counts August recorded.
+- It used the same model id, prompt, settings and recorded display order.
+- Rows are in `ckpt/judge_gsm_symbolic_p2__retry.jsonl`, with the model version the API reported and the prompt hash. It cost $0.50.
+- The August files are unchanged.
+
+**Still to come.** The sampled estimates on all three splits are to be replaced by exact numbers from the registered completion (`prereg/PREREG_judge_gsm_symbolic_completion.md`, commit 10410d1).
