@@ -219,3 +219,32 @@ The camera-ready text says four things the code does not do:
 - The August files are unchanged.
 
 **Still to come.** The sampled estimates on all three splits are to be replaced by exact numbers from the registered completion (`prereg/PREREG_judge_gsm_symbolic_completion.md`, commit 10410d1).
+
+## 2026-12-03: GSM-Symbolic best-of-8: exact values replace the sampled estimates
+
+**Why.** The August judge (`bon8_judge_gsm_symbolic.ipynb`) judged at most 10 non-unanimous problems per template and scaled each template's judged accuracy up to all its non-unanimous problems. That estimate isn't usable for reporting: on p1 it came to 100.7% of the headroom between majority-of-8 and pass@8, which is impossible.
+
+**What was run.** The registered completion (`prereg/PREREG_judge_gsm_symbolic_completion.md`, commit 10410d1), in `gemini_remaining_work.ipynb` Part 2, on 3 Dec 2026, 13:17–22:23 IST, in two runs. The first run stopped at the notebook's $95 cap.
+- Every remaining non-unanimous problem was judged: 911 on main, 1,621 on p1 and 1,487 on p2.
+- The model id (gemini-3.1-pro-preview), prompt (hash fd8cbc470dcfa2a7), settings and August's per-problem display shuffle were all unchanged. Every new row reports model version gemini-3.1-pro-preview.
+- No reply was a decline. One p1 call (0040_16) returned an empty reply on all 6 attempts; the next run retried it and it answered. Failed calls were never scored.
+- Cost: $111.95, against the registered estimate of about $88.80. The overrun comes from the problem mix. Problems beyond the cap sit in templates with many disagreements, and within the same templates the judge's thinking matched August's (ratio 0.99–1.04).
+
+**Numbers** (best-of-8 over all problems; greedy, maj8 and pass8 unchanged; 95% intervals resample templates, 2,000 draws, seed 1234)
+
+| Split | Sampled, as published | Exact | Headroom realised: sampled → exact |
+|---|---|---|---|
+| main | 0.95282 | 0.9548 [0.9208, 0.9834] | 90.4% → 94.7% [88.6, 98.9] |
+| p1 | 0.91838 | 0.9070 [0.8620, 0.9458] | 100.7% → 87.7% [75.7, 96.3] |
+| p2 | 0.86184 (0.87164 after the retry above) | 0.8572 [0.7776, 0.9232] | 86.4% (91.8%) → 83.8% [66.3, 96.4] |
+
+- Correct counts: main 4,774 of 5,000; p1 4,535 of 5,000; p2 2,143 of 2,500.
+- Lift over maj8: main +4.30 pp of a +4.54 pp ceiling; p1 +7.68 of +8.76; p2 +15.16 of +18.08.
+- The numbers were recomputed independently from the raw files and match the rebuilt summaries exactly.
+
+**Files.**
+- New rows: `ckpt/judge_gsm_symbolic_{main,p1,p2}__beyond_cap.jsonl`.
+- Rebuilt summaries: `out/gemini_remaining/20261203_210239/`.
+- The August files are unchanged.
+
+**Supersedes** every sampled GSM-Symbolic best-of-8 figure, including 0.87164 in the entry above.
