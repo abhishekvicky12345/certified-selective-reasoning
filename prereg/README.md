@@ -23,6 +23,7 @@ Each file was written before the run it registers. Outcomes, including every fal
 - P7 amendment 1 was committed after Phase 0/1, and before any Phase 2 packet, LLM first pass or faithfulness verdict existed and before the A5 sample was drawn: commit 8d7fa9a, 3 Nov 2026.
 - The BoN judge completion was written at 12:59 IST on 3 Dec 2026 and committed as 10410d1 the same day, before any judge call beyond the August sample. The 8 failed August p2 calls it retries first ran in between (12:59–13:02 IST); they sit inside the August sample. The completion's calls ran 13:17–22:23 IST the same day, in two runs; the results are in `CORRECTIONS.md` (3 Dec 2026).
 - P9, P10 and P11 were written at 06:55 IST on 4 Dec 2026 and committed as 2be08c0 the same day, before any call they register.
+- P9's calls ran from 22:01 IST on 12 Dec to 00:22 IST on 13 Dec 2026; its results are in `RESULTS.md` (13 Dec 2026).
 
 **Deviations from P4**, disclosed in the paper:
 - No registration names a gating rule; the headline rule, k≥3 over t1/t2/t3/t6, was chosen after the runs.
