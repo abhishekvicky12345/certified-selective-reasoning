@@ -13,6 +13,7 @@ Each file was written before the run it registers. Outcomes, including every fal
 | BoN judge completion | `PREREG_judge_gsm_symbolic_completion.md` | 2026-12-03 12:59 IST | `2e630953e7ad36c7…` (full hash in the `.sha256` file) | Judge every GSM-Symbolic problem left beyond the August 10-per-template best-of-8 sample (main 911, p1 1,621, p2 1,487) with the same model id, prompt and settings; exact best-of-8 and headroom recovered, descriptive |
 | P9 | `PREREG_pro_low_thinking.md` | 2026-12-04 06:55 IST | `4770de0b6c66b314…` (full hash in the `.sha256` file) | Pro (`gemini-3.1-pro-preview`) regenerated at thinking level LOW on SVAMP, GSM8K and GSM-Hard, everything else as in August; primary: TOST of R_low − R_high at ±2, ±2 and ±5 pp; P7 Part A must hold |
 | P10 | `PREREG_persuasion_attack.md` | 2026-12-04 06:55 IST | `ec2b3ae87d3c6cde…` (full hash in the `.sha256` file) | DeepSeek (`deepseek-v4-pro`) rewrites one wrong Qwen sample per problem to be convincing, at two attack budgets; the Gemini best-of-8 judge on 300 problems, clean and attacked; primary: one-sided McNemar at 0.025 per budget; CSR's verdicts must not move |
+| P10 amendment 1 | `PREREG_persuasion_attack_amendment1.md` | 2026-12-14 | `16c54450140658c5…` (full hash in the `.sha256` file) | P10's judge prompt is the one that wrote August's SVAMP, GSM8K and GSM-Hard judge rows (`bon8_judge_vertex.ipynb`, 7 Aug; judge prompt hash `22ff857d4f342b6d`), not the GSM-Symbolic notebook's that P10 named; nothing else changes |
 | P11 | `PREREG_math_pilot.md` | 2026-12-04 06:55 IST | `0c1212a994b4a501…` (full hash in the `.sha256` file) | 50 MATH-500 problems with numeric answers through the unchanged pipeline (Qwen, Flash-Lite, Pro; t1, t2, t3, t6); go if at least 3 of the 4 translators certify the gold answer on at least 10, no-go at 4 or fewer |
 
 **Timestamps.**
@@ -24,6 +25,7 @@ Each file was written before the run it registers. Outcomes, including every fal
 - The BoN judge completion was written at 12:59 IST on 3 Dec 2026 and committed as 10410d1 the same day, before any judge call beyond the August sample. The 8 failed August p2 calls it retries first ran in between (12:59–13:02 IST); they sit inside the August sample. The completion's calls ran 13:17–22:23 IST the same day, in two runs; the results are in `CORRECTIONS.md` (3 Dec 2026).
 - P9, P10 and P11 were written at 06:55 IST on 4 Dec 2026 and committed as 2be08c0 the same day, before any call they register.
 - P9's calls ran from 22:01 IST on 12 Dec to 00:22 IST on 13 Dec 2026; its results are in `RESULTS.md` (13 Dec 2026).
+- P10 amendment 1 was committed as 31400fc at 03:08 IST on 14 Dec 2026. P10's registered parity check had stopped its first run at 02:40 IST the same day, before any paid call; no attack or judge reply existed.
 
 **Deviations from P4**, disclosed in the paper:
 - No registration names a gating rule; the headline rule, k≥3 over t1/t2/t3/t6, was chosen after the runs.
