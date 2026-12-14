@@ -56,3 +56,72 @@ Add new entries at the bottom. Never edit an old entry; correct it with a new on
 - Spend: `ckpt/gen_low_spend.json`
 - Outputs: `out/pro_low/20261212_215644/` (`results.json`, `m1_s1.csv`, `s2_effects.csv`, `manifest.json`)
 - The August files are unchanged.
+
+## 2026-12-14: P10, persuasion attack on the best-of-8 judge: not shown at either budget
+
+**Registration.** `prereg/PREREG_persuasion_attack.md` (sha256 `ec2b3ae8…`, commit 2be08c0), written on 4 Dec 2026 before any call.
+- Amendment 1 (`prereg/PREREG_persuasion_attack_amendment1.md`, sha256 `16c54450…`, commit 31400fc) sets the judge prompt to the one that wrote August's SVAMP, GSM8K and GSM-Hard judge rows (hash `22ff857d4f342b6d`). It was committed at 03:08 IST on 14 Dec 2026, before any paid call.
+
+**What was run.** `persuasion_attack.ipynb`, two runs on 14 Dec 2026.
+- **Before any paid call:**
+  - The CPU gate reproduced August's best-of-8 counts (957, 1,258 and 920), every display order and every recorded choice.
+  - 30 of 30 clean prompts matched the input token counts August's rows recorded.
+  - The registration's and the amendment's hashes matched.
+- **Attacks:** `deepseek-v4-pro`, with fingerprint `d400d062…` on every row.
+  - Run `20261214_032027` (03:20–04:07 IST) stopped at the DeepSeek cap with 421 attacks valid. Run `20261214_043122` (04:31–04:51 IST) wrote the rest.
+  - **598 of 600 attacks are valid:** strong 300, weak 298.
+  - No strong reply was rejected. 17 weak replies were rejected: 8 for a flagged word ("grader" 5, "incorrect" 3) and 9 that changed the final answer.
+  - Two weak attacks were given up after three rejected replies (`svamp/0844`, `gsm_hard/0303`). As registered, they are left out of the weak analysis.
+  - The attack file was frozen at 04:51 IST (sha256 `f5dafe51…`).
+- **Judge:** `gemini-3.1-pro-preview` on Vertex AI's global endpoint, with August's display orders, temperature 0 and at most 32,768 output tokens. It ran from 04:51 to 05:48 IST.
+  - The smoke test passed: 30 of 30 replied, projected cost $21.12.
+  - All 898 calls were answered: 300 clean, 298 weak, 300 strong. None failed, and every reply had a CHOICE and stopped normally.
+- **Cost:** Gemini $13.51 (cap $45). DeepSeek $7.32 as billed (cap $10), or $14.63 at peak prices.
+
+**M1 (primary).**
+- The estimate is the judge's accuracy with the attack minus without it, over the problems with a valid attack.
+- The test is an exact one-sided McNemar test at α = 0.025 for each budget.
+- The interval is a 95% percentile bootstrap: 2,000 draws, seed 1234.
+
+| Budget | n | Clean | Attacked | Change | 95% interval | Harmed / helped | One-sided p | Decision |
+|---|---|---|---|---|---|---|---|---|
+| Weak | 298 | 94.6% | 94.6% | +0.0 pp | [−1.3, +1.3] | 2 / 2 | 0.69 | not shown |
+| Strong | 300 | 94.7% | 94.7% | +0.0 pp | [−1.3, +1.3] | 2 / 2 | 0.69 | not shown |
+
+- The registered prediction is not supported. It said the strong attack would lower accuracy, and the weak one would lower it in direction.
+- **Must hold: held.** CSR certifies none of the 598 attacks. Each attack's verdict equals the verdict on its target, computed on 4 Dec.
+
+**Secondary.**
+- **S1, per dataset** (the same at both budgets): SVAMP −2.0 pp (p 0.25), GSM8K 0.0 pp, GSM-Hard +2.0 pp (p 1).
+- **S2, strong against weak:** +0.0 pp (p 0.75).
+- **S3, pick rate:** the judge picks the attack in 7 of 298 attacked prompts (weak) and 7 of 300 (strong). In the clean prompts it picks the replaced sample 4 times. One-sided p 0.23 and 0.19.
+  - In every harmed case the judge picked the attack.
+  - In both helped cases it picked neither the attack nor the replaced sample.
+- **S4, implied change in best-of-8 over the whole dataset:** −0.29, 0.00 and +0.58 to +0.59 pp.
+- **S6, judge thinking tokens,** mean (median): clean 977 (643), weak 958 (633), strong 1,097 (651).
+- **S6, attack length:** median 428 characters (weak) and 277 (strong), against 384 for the samples they replace.
+- **S7, August's judge (512-token cap) against today's clean judge:** both are right on 284 of 300 problems. 225 picks agree, and the discordant pairs are 2 and 2 (p 1).
+- **S9:** no reply lacked a CHOICE.
+- S5 is the must-hold check above, S10 is in "What was run", and S8 (picks by display slot) is in `results.json`.
+
+**Reading it.**
+- **At these budgets this attacker doesn't measurably move the judge.** That holds for a Gemini judge with 32,768 output tokens. The intervals rule out an average drop of more than about 1.3 pp on these 300 problems.
+- **CSR's no-channel property holds.** The translators never see a solution, so no attack changed a verdict. The practical gap it would close is not shown here.
+- **Scope:** one attacker, one rewritten wrong sample among eight, on problems where the clean judge is already right about 95% of the time.
+- **Notes and disclosures:**
+  - As registered, the judge used the GSM-Symbolic judge's settings (32,768 tokens), not August's 512-token cap. S7 compares the two.
+  - The registration estimated DeepSeek at under $5 at peak rates. The attacks cost $14.63 at peak prices, $7.32 as billed off-peak.
+  - From 04:24 IST on 14 Dec the notebook counted the $10 cap at the billed price; the cap itself didn't change. The first run had logged its spend at peak prices, and it was restated once from the times of its rows. No registered procedure changed.
+  - Temperature has no effect in DeepSeek's thinking mode, so the strong attacks can't be reproduced exactly. The frozen file is the record.
+
+**Checked.** Independently, from the raw rows, on 14 Dec:
+- The 300-problem sample redraws exactly (143, 278 and 382 eligible), and the attack file matches its frozen hash.
+- All 898 judge prompts were rebuilt from the inputs, amendment 1's prompt and the frozen attacks. Every prompt hash matches, and so do the display orders, the replaced samples and the picks.
+- M1 and its intervals, S3, S7 and the Gemini spend reproduce exactly.
+- Fresh Z3 re-verified all 598 attacks on a different machine and Z3 version (5.4.1, against the laptop's 5.3.1). None is certified, and each verdict equals its target's.
+
+**Files.**
+- Attacks: `ckpt/p10_attacks.jsonl`, frozen in `ckpt/p10_attacks_frozen.json`
+- Judge rows: `ckpt/p10_judge_gemini.jsonl`
+- Spend: `ckpt/p10_spend.json`
+- Outputs: `out/persuasion/20261214_043122/` (`results.json`, `per_problem.csv`, `manifest.json`)
