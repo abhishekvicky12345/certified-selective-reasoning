@@ -248,3 +248,14 @@ The camera-ready text says four things the code does not do:
 - The August files are unchanged.
 
 **Supersedes** every sampled GSM-Symbolic best-of-8 figure, including 0.87164 in the entry above.
+
+## 2026-12-14: The August best-of-8 judge (SVAMP, GSM8K, GSM-Hard) ran with a 512-token output limit
+
+**What.** The best-of-8 judge on SVAMP, GSM8K and GSM-Hard (`bon8_judge_vertex.ipynb`, 7 Aug 2026) sets `MAX_OUTPUT_TOKENS = 512`. On Gemini that limit includes thinking.
+- The rows fit it: no reply exceeds 512 output tokens (the largest are 497, 497 and 508, answer included), and median thinking is 487–489 tokens on all three datasets.
+- The GSM-Symbolic judge, including the 3 Dec completion above, allows 32,768 output tokens. Its median thinking is 735–891 tokens, and the most is 31,464.
+- So the published SVAMP, GSM8K and GSM-Hard best-of-8 figures come from a judge with about 490 tokens of thinking. Comparing them with the GSM-Symbolic figures mixes two judge settings.
+
+**How much it matters.** P10's registered secondary S7 (`RESULTS.md`, 14 Dec 2026) ran the same judge prompt and display orders with 32,768 tokens on 300 of these problems, four months later on the same model alias. Each setting was right on 284 of 300 (94.7%), and correctness differed on 4 problems (2 each way; exact McNemar p = 1).
+
+**Decision (14 Dec 2026).** No re-run. The August figures stand as published, and this limit is disclosed wherever they appear. No published number changes, and the August rows and summaries are unchanged.
