@@ -27,6 +27,7 @@ Each file was written before the run it registers. Outcomes, including every fal
 - P9's calls ran from 22:01 IST on 12 Dec to 00:22 IST on 13 Dec 2026; its results are in `RESULTS.md` (13 Dec 2026).
 - P10 amendment 1 was committed as 31400fc at 03:08 IST on 14 Dec 2026. P10's registered parity check had stopped its first run at 02:40 IST the same day, before any paid call; no attack or judge reply existed.
 - P10's attacks were written from 03:20 to 04:51 IST and judged from 04:51 to 05:48 IST on 14 Dec 2026, in two runs; its results are in `RESULTS.md` (14 Dec 2026).
+- P11's Gemini rows were written from 21:03 to 21:08 IST and its GPU rows from 22:03 to 22:12 IST on 14 Dec 2026; its analysis ran at 22:23 IST, and its results are in `RESULTS.md` (14 Dec 2026).
 
 **Deviations from P4**, disclosed in the paper:
 - No registration names a gating rule; the headline rule, k≥3 over t1/t2/t3/t6, was chosen after the runs.

@@ -125,3 +125,58 @@ Add new entries at the bottom. Never edit an old entry; correct it with a new on
 - Judge rows: `ckpt/p10_judge_gemini.jsonl`
 - Spend: `ckpt/p10_spend.json`
 - Outputs: `out/persuasion/20261214_043122/` (`results.json`, `per_problem.csv`, `manifest.json`)
+
+## 2026-12-14: P11, 50-problem MATH pilot: no-go (G = 3 of 50)
+
+**Registration.** `prereg/PREREG_math_pilot.md` (sha256 `0c1212a9…`, commit 2be08c0), written on 4 Dec 2026 before any generator or translator saw these problems.
+
+**What was run.** Two notebooks on 14 Dec 2026, on 50 MATH-500 problems with rational answers (`math50.jsonl`, sha256 `284297eb…`).
+- **Gemini** (`math_pilot.ipynb`, run `20261214_210309`, 21:03–21:08 IST):
+  - Before any paid call, 20 of 20 SVAMP prompts matched the input token counts August's rows recorded, and the registration's hash matched.
+  - Both smoke tests passed: 5 of 5 replied, none at the cap.
+  - `gemini-3.1-flash-lite` (minimal thinking) and `gemini-3.1-pro-preview` answered all 50. No call failed, and none stopped at the output cap.
+- **GPU** (`math_pilot_gpu.ipynb`, one rented NVIDIA A100-PCIE-40GB, vLLM 0.35.0, torch 2.14.0+cu130; rows 22:03–22:12 IST):
+  - Before the MATH problems, each role's 5 SVAMP prompts tokenized to the lengths July's rows recorded.
+  - SVAMP outputs identical to July's (reported, not gated): Qwen 5/5, t1 3/5, t2 4/5, t3 5/5, t6 2/5.
+  - All five roles wrote 50 of 50 rows. Qwen stopped at its 512-token cap on 8 problems. The translators stopped at 768 tokens on 8 (t1), 3 (t2), 5 (t3) and 8 (t6).
+- **Analysis:** `math_pilot.ipynb`, run `20261214_222327`.
+- **Cost:** Gemini $0.62 (cap $15). The GPU was rented at $0.409 an hour plus bandwidth.
+
+**Primary.**
+- **G = 3 of 50 (6%): no-go.** G counts the problems on which at least 3 of the 4 translators certify the gold answer. The registration set go at 10 or more and no-go at 4 or fewer.
+- For scale, the same count is 57.6% on SVAMP, 35.5% on GSM8K and 29.3% on GSM-Hard.
+- Translators certifying the gold, per problem: none on 40, one on 3, two on 4, three on 3 and all four on none.
+
+**Secondary (description only).**
+- **S1, generators:**
+
+| Generator | Accuracy | Certified at k≥3 | Certified-wrong | FINAL tag |
+|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | 33/50 | 3 | 0 | 42/50 |
+| Gemini 3.1 Flash-Lite | 49/50 | 3 | 0 | 50/50 |
+| Gemini 3.1 Pro | 50/50 | 3 | 0 | 50/50 |
+
+  - Qwen stopped at 512 tokens on 8 problems. Pro thought for a mean of 697 tokens (median 570, maximum 2,822).
+- **S2, translators:** each certifies the gold on t1 7, t2 3, t3 8 and t6 2 of 50 problems.
+  - The verifier could not parse 102 of the 200 encodings: t1 23, t2 38, t3 24, t6 17.
+  - The rest: not entailed 10, 7, 10 and 19; contradictory constraints 4, 2, 4 and 3; no answer variable 4, 0, 3 and 9; 2 sort mismatches (t1) and 1 timeout (t3).
+- **S3, consensus:** |C_3| = 3 and |F_3| = 0. No answer was certified wrong, so "every certified-wrong answer lies in F_3" holds trivially.
+- **S4, matching:** accepting fraction answers within a relative 1e-4 changes no accuracy.
+- **S5, by subject:** G is 2 of 10 in Number Theory, 1 of 12 in Prealgebra, and 0 elsewhere (Algebra 0/17, Counting & Probability 0/5, Intermediate Algebra 0/4, Geometry 0/1, Precalculus 0/1).
+
+**Reading it.**
+- **The pipeline as it stands does not carry over to MATH.** With the GSM prompts unchanged, the four open translators rarely encode a problem so that Z3 certifies the gold. As registered, a full MATH study with this panel is not worth registering.
+- **The translators are the bottleneck, not the generators.** Pro and Flash-Lite answer 50 and 49 of 50, though the registration notes they have likely seen these problems. About half of the encodings don't parse. In an unregistered count, only 19 of those 102 were cut off at 768 tokens, so most are complete encodings that fail to parse.
+- **Scope:** the GSM prompts were kept on purpose (the translator's prompt calls each problem a "word problem"), with four open translators, 768 output tokens and 50 problems with rational answers. MATH-specific prompts, other translators and longer limits were not tested.
+- **No claim about certified error.** As registered, 50 problems and 9 certified answers can't estimate it.
+- **Disclosures:** the GPU and vLLM version differ from July's, and 6 of 25 SVAMP outputs differ from July's, as the registration allowed. The first GPU run stopped at its preflight because the Hugging Face token wasn't set; no row existed then.
+
+**Checked.** Independently, on 14 Dec:
+- The GPU outputs: every row is one of the registered 50 problems, with the registered models, settings and prompt version; every file matches the GPU manifest; the laptop copies are byte-identical.
+- Fresh Z3 5.4.1 on a different machine re-verified all 200 encodings against the gold from the raw rows: G = 3, and every per-problem verdict matches `per_problem.csv`. S1, S3, S4 and S5 reproduce exactly.
+
+**Files.**
+- GPU rows: `ckpt/math_pilot/raw_{gen,t1,t2,t3,t6}_math50.jsonl`, with `parity_<role>_math50.json` and `gpu_manifest.json`
+- Gemini rows: `ckpt/math_pilot/raw_gen_{flashlite,gemini}_math50.jsonl`
+- Spend: `ckpt/math_pilot/spend.json`
+- Outputs: `out/math_pilot/20261214_222327/` (`results.json`, `per_problem.csv`, `manifest.json`)
