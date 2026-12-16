@@ -15,6 +15,7 @@ Each file was written before the run it registers. Outcomes, including every fal
 | P10 | `PREREG_persuasion_attack.md` | 2026-12-04 06:55 IST | `ec2b3ae87d3c6cde…` (full hash in the `.sha256` file) | DeepSeek (`deepseek-v4-pro`) rewrites one wrong Qwen sample per problem to be convincing, at two attack budgets; the Gemini best-of-8 judge on 300 problems, clean and attacked; primary: one-sided McNemar at 0.025 per budget; CSR's verdicts must not move |
 | P10 amendment 1 | `PREREG_persuasion_attack_amendment1.md` | 2026-12-14 | `16c54450140658c5…` (full hash in the `.sha256` file) | P10's judge prompt is the one that wrote August's SVAMP, GSM8K and GSM-Hard judge rows (`bon8_judge_vertex.ipynb`, 7 Aug; judge prompt hash `22ff857d4f342b6d`), not the GSM-Symbolic notebook's that P10 named; nothing else changes |
 | P11 | `PREREG_math_pilot.md` | 2026-12-04 06:55 IST | `0c1212a994b4a501…` (full hash in the `.sha256` file) | 50 MATH-500 problems with numeric answers through the unchanged pipeline (Qwen, Flash-Lite, Pro; t1, t2, t3, t6); go if at least 3 of the 4 translators certify the gold answer on at least 10, no-go at 4 or fewer |
+| P8 | `PREREG_translator_pools.md` | 2026-12-16 18:39 IST | `c6c55d24c19b53b3…` (full hash in the `.sha256` file) | Stronger translator pools re-verify the frozen answers of Qwen, Flash-Lite and Pro on SVAMP, GSM8K, GSM-Hard, main and p1: t3L (Qwen2.5-Coder-32B-Instruct, bfloat16) replaces t3 and t1A (DeepSeek V4.1 Flash, `deepseek-flash`, thinking off) replaces t1; primary H2: an exact one-sided sign test at 0.025 that the strongest pool puts fewer problems in F_3 than m4, with a coverage guard; per-problem results on the 186 Phase 2 problems stay sealed until the verdicts lock |
 
 **Timestamps.**
 - The P4 files were written to dated files outside the pipeline's regenerable output folder and were not under version control.
@@ -28,6 +29,7 @@ Each file was written before the run it registers. Outcomes, including every fal
 - P10 amendment 1 was committed as 31400fc at 03:08 IST on 14 Dec 2026. P10's registered parity check had stopped its first run at 02:40 IST the same day, before any paid call; no attack or judge reply existed.
 - P10's attacks were written from 03:20 to 04:51 IST and judged from 04:51 to 05:48 IST on 14 Dec 2026, in two runs; its results are in `RESULTS.md` (14 Dec 2026).
 - P11's Gemini rows were written from 21:03 to 21:08 IST and its GPU rows from 22:03 to 22:12 IST on 14 Dec 2026; its analysis ran at 22:23 IST, and its results are in `RESULTS.md` (14 Dec 2026).
+- P8 was drafted on 2 Dec 2026 and committed as 18fe3d2 at 18:39 IST on 16 Dec 2026, before any output from t1A or t3L existed.
 
 **Deviations from P4**, disclosed in the paper:
 - No registration names a gating rule; the headline rule, k≥3 over t1/t2/t3/t6, was chosen after the runs.
