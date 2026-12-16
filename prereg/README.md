@@ -30,6 +30,7 @@ Each file was written before the run it registers. Outcomes, including every fal
 - P10's attacks were written from 03:20 to 04:51 IST and judged from 04:51 to 05:48 IST on 14 Dec 2026, in two runs; its results are in `RESULTS.md` (14 Dec 2026).
 - P11's Gemini rows were written from 21:03 to 21:08 IST and its GPU rows from 22:03 to 22:12 IST on 14 Dec 2026; its analysis ran at 22:23 IST, and its results are in `RESULTS.md` (14 Dec 2026).
 - P8 was drafted on 2 Dec 2026 and committed as 18fe3d2 at 18:39 IST on 16 Dec 2026, before any output from t1A or t3L existed.
+- P8's t3L rows were written from about 20:35 to 21:27 IST and its t1A rows from 23:31 to 23:50 IST on 16 Dec 2026. t1A ran just before its registered 17–19 Dec window, off-peak, with nothing else changed. The analysis ran at 23:52 IST the same day. The per-problem archive it sealed (C3) has sha256 `758ec8c32c3c68bc5aa4c54392561932fa010a4f0df0c5173f4f6edc9f9ead96` and stays closed until the Phase 2 verdicts lock.
 
 **Deviations from P4**, disclosed in the paper:
 - No registration names a gating rule; the headline rule, k≥3 over t1/t2/t3/t6, was chosen after the runs.
