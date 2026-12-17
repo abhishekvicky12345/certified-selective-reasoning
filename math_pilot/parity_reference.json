@@ -1,0 +1,332 @@
+{
+ "gen": {
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "prompt_version": "p1-v1",
+  "items": [
+   {
+    "pid": "svamp/0255",
+    "question": "A waiter had 14 customers. 5 customers left. How many customers does he still have?",
+    "prompt_tokens": 102,
+    "output": "Step 1: Start with 14 customers.\nStep 2: 5 customers left.\nStep 3: Calculate 14 - 5.\n\nFINAL: 9\n\n9",
+    "out_tokens": [
+     39
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0268",
+    "question": "Melissa played 3 games and scored a total of 81 points scoring the same for each game. How many points did she score in each game?",
+    "prompt_tokens": 113,
+    "output": "Step 1: Melissa scored a total of 81 points over 3 games.\nStep 2: To find the points per game, divide the total points by the number of games.\nStep 3: Calculation: 81 ÷ 3 = 27\n\nFINAL: 27\n\n27",
+    "out_tokens": [
+     66
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0559",
+    "question": "Randy has 79 blocks. He uses 14 blocks to build a tower and 11 blocks to build a house. How many blocks are left?",
+    "prompt_tokens": 115,
+    "output": "Randy starts with 79 blocks.\n\nHe uses 14 blocks for the tower: \n79 - 14 = 65 blocks left.\n\nHe then uses 11 blocks for the house:\n65 - 11 = 54 blocks left.\n\nFINAL: 54",
+    "out_tokens": [
+     63
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0819",
+    "question": "For 19 weeks of harvest Lewis earns a total of $ 133. How much money does he earn each week?",
+    "prompt_tokens": 108,
+    "output": "Step 1: Identify the total earnings: $133\n\nStep 2: Identify the number of weeks: 19\n\nStep 3: Divide total earnings by the number of weeks to find weekly earnings.\n\n$133 ÷ 19 = $7\n\nFINAL: 7",
+    "out_tokens": [
+     63
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0916",
+    "question": "Baker made 134 pastries and 11 cakes. If he sold 140 cakes and 92 pastries. How many more pastries than cakes did baker make?",
+    "prompt_tokens": 122,
+    "output": "Baker made 134 pastries and 11 cakes.\n\nHe sold 92 pastries and 140 cakes.\n\nPastries made: 134\nPastries sold: -92\nPastries remaining: 134 - 92 = 42\n\nCakes made: 11\nCakes sold: -140\nCakes remaining: 11 - 140 = -129 (not needed for the difference)\n\nDifference between pastries and cakes made: 134 - 11 = 123\n\nFINAL: 123",
+    "out_tokens": [
+     133
+    ],
+    "finish": [
+     "stop"
+    ]
+   }
+  ]
+ },
+ "t1": {
+  "model": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+  "prompt_version": "p1-v1",
+  "items": [
+   {
+    "pid": "svamp/0110",
+    "question": "You had 26 bags with equal number of cookies. If you had 15 candies and 52 cookies in total. How many cookies does each bag have?",
+    "prompt_tokens": 259,
+    "output": " ```smt2\n(declare-const bags Int)\n(declare-const candies Int)\n(declare-const total_cookies Int)\n(declare-const cookies_per_bag Int)\n(declare-const answer Int)\n\n(assert (= bags 26))\n(assert (= candies 15))\n(assert (= total_cookies 52))\n\n(assert (= total_cookies (+ (* bags cookies_per_bag) candies)))\n(assert (= cookies_per_bag answer))\n```",
+    "out_tokens": [
+     113
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0143",
+    "question": "Paige was helping her mom plant flowers and they put 10 seeds in each flower bed. If they planted 60 seeds altogther. How many flower beds did they have?",
+    "prompt_tokens": 263,
+    "output": " ```smt2\n(declare-const seeds Int)\n(declare-const seeds_per_bed Int)\n(declare-const num_beds Int)\n(declare-const answer Int)\n\n(assert (= seeds 60))\n(assert (= seeds_per_bed 10))\n(assert (= num_beds (/ seeds seeds_per_bed)))\n(assert (= answer num_beds))\n```",
+    "out_tokens": [
+     92
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0178",
+    "question": "Jack received 6 emails in the morning, 3 emails in the afternoon and 5 emails in the evening. How many emails did Jack receive in the day?",
+    "prompt_tokens": 257,
+    "output": " ```smt2\n(declare-const morning_emails Int)\n(declare-const afternoon_emails Int)\n(declare-const evening_emails Int)\n(declare-const total_emails Int)\n\n(assert (= morning_emails 6))\n(assert (= afternoon_emails 3))\n(assert (= evening_emails 5))\n\n(assert (= total_emails (+ morning_emails afternoon_emails evening_emails)))\n\n(declare-const answer Int)\n(assert (= answer total_emails))\n```",
+    "out_tokens": [
+     127
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0268",
+    "question": "Melissa played 3 games and scored a total of 81 points scoring the same for each game. How many points did she score in each game?",
+    "prompt_tokens": 256,
+    "output": " ```smt2\n(declare-const total-points Int)\n(declare-const games Int)\n(declare-const points-per-game Int)\n(declare-const answer Int)\n\n(assert (= total-points 81))\n(assert (= games 3))\n(assert (= points-per-game (/ total-points games)))\n(assert (= answer points-per-game))\n```",
+    "out_tokens": [
+     91
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0639",
+    "question": "Rachel had to complete 7 pages of math homework, 11 pages of reading homework and 8 more pages of biology homework. How many more pages of reading homework than biology homework did she have?",
+    "prompt_tokens": 265,
+    "output": " ```smt2\n(declare-const math_homework Int)\n(declare-const reading_homework Int)\n(declare-const biology_homework Int)\n(declare-const answer Int)\n\n(assert (= math_homework 7))\n(assert (= reading_homework 11))\n(assert (= biology_homework (+ 8 math_homework)))\n(assert (= answer (- reading_homework biology_homework)))\n```",
+    "out_tokens": [
+     103
+    ],
+    "finish": [
+     "stop"
+    ]
+   }
+  ]
+ },
+ "t2": {
+  "model": "zai-org/GLM-4-9B-0414",
+  "prompt_version": "p1-v1",
+  "items": [
+   {
+    "pid": "svamp/0044",
+    "question": "The grasshopper, the frog and the mouse had a jumping contest. The grasshopper jumped 9 inches. The mouse jumped 3 inches lesser than the frog who jumped 33 inches farther than the grasshopper. How far did the mouse jump?",
+    "prompt_tokens": 260,
+    "output": "\n```smt2\n(declare-const grasshopper-jump Real)\n(declare-const frog-jump Real)\n(declare-const mouse-jump Real)\n(declare-const answer Real)\n\n(assert (= grasshopper-jump 9))\n(assert (= frog-jump (+ grasshopper-jump 33)))\n(assert (= mouse-jump (- frog-jump 3)))\n(assert (= answer mouse-jump))\n```",
+    "out_tokens": [
+     87
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0494",
+    "question": "Zachary did 44 push-ups and 17 crunches in gym class today. David did 29 more push-ups but 13 less crunches than zachary. How many crunches did David do?",
+    "prompt_tokens": 250,
+    "output": "\n```smt2\n(declare-const zachary_pushups Int)\n(declare-const zachary_crunches Int)\n(declare-const david_pushups Int)\n(declare-const david_crunches Int)\n(declare-const answer Int)\n\n(assert (= zachary_pushups 44))\n(assert (= zachary_crunches 17))\n(assert (= david_pushups (+ zachary_pushups 29)))\n(assert (= david_crunches (- zachary_crunches 13)))\n(assert (= answer david_crunches))\n```",
+    "out_tokens": [
+     110
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0723",
+    "question": "If you had 33 cookies and each bag has 11 cookies. How many bags of cookies do you have?",
+    "prompt_tokens": 230,
+    "output": "\n```smt2\n(declare-const total_cookies Int)\n(declare-const bag_size Int)\n(declare-const answer Int)\n\n(set-value (total_cookies) 33)\n(set-value (bag_size) 11)\n\n(assert (= (* answer bag_size) total_cookies))\n(assert (>= answer 0))\n(assert (<= answer (div total_cookies bag_size)))\n```",
+    "out_tokens": [
+     77
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0800",
+    "question": "A waiter had 3 customers. After some left he still had 4 customers. How many more customers stayed behind than those that left?",
+    "prompt_tokens": 235,
+    "output": "\n```smt2\n(declare-const customers_left Int)\n(declare-const customers_stayed Int)\n(declare-const answer Int)\n\n(assert (= customers_left 3))\n(assert (= customers_stayed 4))\n(assert (= answer (+ customers_stayed (- customers_left))))\n\n(check-sat)\n```",
+    "out_tokens": [
+     62
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0912",
+    "question": "In a school there are 868 girls and the rest are boys. If there are 281 more girls than boys. How many pupils are there in that school?",
+    "prompt_tokens": 242,
+    "output": "\n```smt2\n(declare-const girls Int)\n(declare-const boys Int)\n(declare-const answer Int)\n\n(assert (= girls 868))\n(assert (= girls (+ boys 281)))\n(assert (= answer (+ girls boys)))\n```",
+    "out_tokens": [
+     52
+    ],
+    "finish": [
+     "stop"
+    ]
+   }
+  ]
+ },
+ "t3": {
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "prompt_version": "p1-v1",
+  "items": [
+   {
+    "pid": "svamp/0402",
+    "question": "The ring toss game at the carnival made the same amount of money each day. In total in 30 days they earned 420 dollars. Together with game they earned 22 dollars. How much did ring toss game make per day?",
+    "prompt_tokens": 264,
+    "output": "```smt2\n(declare-const daily_earnings Real)\n(declare-const total_earnings Real)\n(declare-const other_game_earnings Real)\n(declare-const answer Real)\n\n(assert (= total_earnings 420))\n(assert (= other_game_earnings 22))\n(assert (= total_earnings (+ daily_earnings other_game_earnings)))\n(assert (= daily_earnings (/ total_earnings 30)))\n(assert (= answer daily_earnings))\n\n(check-sat)\n(get-value (answer))\n```",
+    "out_tokens": [
+     116
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0519",
+    "question": "Julia played tag with 14 kids on monday, 2 kids on tuesday and 8 kids on wednesday. How many more kids did she play with on monday than on wednesday?",
+    "prompt_tokens": 254,
+    "output": "```smt2\n(declare-const kids_monday Int)\n(declare-const kids_tuesday Int)\n(declare-const kids_wednesday Int)\n(declare-const answer Int)\n\n(assert (= kids_monday 14))\n(assert (= kids_tuesday 2))\n(assert (= kids_wednesday 8))\n(assert (= answer (- kids_monday kids_wednesday)))\n\n(check-sat)\n(get-value (answer))\n```",
+    "out_tokens": [
+     89
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0616",
+    "question": "Matthew gave 6 crackers to each his friends. If he had 36 crackers. How many friends did he give crackers to?",
+    "prompt_tokens": 240,
+    "output": "```smt2\n(declare-const friends Int)\n(declare-const crackers_per_friend Real)\n(declare-const total_crackers Real)\n(declare-const answer Int)\n\n(assert (= crackers_per_friend 6))\n(assert (= total_crackers 36))\n(assert (= total_crackers (* friends crackers_per_friend)))\n(assert (= answer friends))\n\n(check-sat)\n(get-value (answer))\n```",
+    "out_tokens": [
+     81
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0884",
+    "question": "Faye was placing some pencils equally into 2 rows. If she had 6 pencils. How many pencils did she place in each row?",
+    "prompt_tokens": 242,
+    "output": "```smt2\n(declare-const pencils Int)\n(declare-const rows Int)\n(declare-const answer Int)\n\n(assert (= pencils 6))\n(assert (= rows 2))\n(assert (= answer (/ pencils rows)))\n\n(check-sat)\n(get-value (answer))\n```",
+    "out_tokens": [
+     56
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0928",
+    "question": "They decided to hold the party in their backyard. They have 10 sets of tables and each set has 6 chairs. If there are 11 people sitting on chairs. How many chairs are left unoccupied?",
+    "prompt_tokens": 258,
+    "output": "```smt2\n(declare-const tables Int)\n(declare-const chairs_per_table Int)\n(declare-const people_sitting Int)\n(declare-const total_chairs Int)\n(declare-const occupied_chairs Int)\n(declare-const unoccupied_chairs Int)\n(declare-const answer Int)\n\n(assert (= tables 10))\n(assert (= chairs_per_table 6))\n(assert (= people_sitting 11))\n(assert (= total_chairs (* tables chairs_per_table)))\n(assert (= occupied_chairs people_sitting))\n(assert (= unoccupied_chairs (- total_chairs occupied_chairs)))\n(assert (= answer unoccupied_chairs))\n\n; (check-sat)\n; (get-value (answer))\n```",
+    "out_tokens": [
+     146
+    ],
+    "finish": [
+     "stop"
+    ]
+   }
+  ]
+ },
+ "t6": {
+  "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
+  "prompt_version": "p1-v1",
+  "items": [
+   {
+    "pid": "svamp/0202",
+    "question": "Frank was reading through his favorite book. He read 22 pages per day and it took him 569 days to finish the book. How many pages are there in the book?",
+    "prompt_tokens": 272,
+    "output": "```smt2\n(declare-const answer Int)\n(declare-const pagesPerDay Int)\n(declare-const days Int)\n\n(assert (= pagesPerDay 22))\n(assert (= days 569))\n\n(assert (= answer (* pagesPerDay days)))\n```\n",
+    "out_tokens": [
+     71
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0278",
+    "question": "There are some bananas in Philip's banana collection. If the bananas are organized into 140 groups of size 187. How many bananas does he have in his collection?",
+    "prompt_tokens": 276,
+    "output": "Here is the SMT-LIB 2 code that describes the problem:\n\n```smt2\n(declare-const answer Int)\n(declare-const step1 Int)\n(assert (= step1 (* 140 187)))\n(assert (>= answer step1))\n```\n\nThis code declares two constants: `answer` and `step1`. `step1` is declared as an `Int` because the value must be a whole number. The first assertion states that `step1` is equal to the product of 140 and 187. The second assertion states that `answer` is greater than or equal to `step1`. This ensures that `answer` is at least as large as the total number of bananas.\n",
+    "out_tokens": [
+     169
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0528",
+    "question": "Jack received 3 emails in the afternoon, 6 emails in the morning and some more in the evening. If he received a total of 10 emails in the day. How many emails did jack receive in the evening?",
+    "prompt_tokens": 279,
+    "output": "Here is the SMT-LIB 2 code that describes the problem:\n\n```smt2\n(declare-const afternoon Int)\n(declare-const morning Int)\n(declare-const evening Real)\n(declare-const total Int)\n(declare-const answer Real)\n\n(assert (= total (+ afternoon morning)))\n(assert (= evening (- total total)))\n(assert (= total 10))\n(assert (= afternoon 3))\n(assert (= morning 6))\n\n(check-sat)\n(get-model)\n```\n\nThis code declares the variables `afternoon`, `morning`, `evening`, `total`, and `answer`. It then asserts the facts that the total number of emails received is the sum of the emails received in the afternoon and morning, the number of emails received in the evening is the total minus the number of emails received in the afternoon and morning, and that the total number of emails received in the day is 10. It also asserts the facts that the number of emails received in the afternoon is 3 and the number of emails received in the morning is 6. Finally, it checks the satisfiability of the asserted facts and retrieves the model.\n",
+    "out_tokens": [
+     274
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0552",
+    "question": "2 children were riding on the bus. At the bus stop some more children got on the bus. Then there were 10 children altogether on the bus. How many more children are on the bus now than there were before the bus stop?",
+    "prompt_tokens": 282,
+    "output": "Here is the SMT-LIB 2 code that describes the problem:\n\n```smt2\n(declare-const before Real)\n(declare-const after Real)\n(declare-const step1 Real)\n(declare-const step2 Real)\n(declare-const step3 Real)\n(declare-const answer Real)\n\n(assert (= before 2))\n(assert (= step1 (+ before 2)))\n(assert (= step2 (+ step1 10)))\n(assert (= after step2))\n(assert (= answer (- after before)))\n```\n\nThis code first declares the constants before, after, and answer as Real numbers. It then asserts that the number of children on the bus before the bus stop is 2. After that, it asserts that the number of children on the bus after the bus stop is 12 (2 children got on the bus, and then there were 10 children altogether on the bus). Finally, it asserts that the answer is the difference between the number of children on the bus after and before the bus stop.\n",
+    "out_tokens": [
+     241
+    ],
+    "finish": [
+     "stop"
+    ]
+   },
+   {
+    "pid": "svamp/0785",
+    "question": "Faye was placing her pencils into rows with 5 pencils in each row. If she had 35 pencils and 7 crayons. How many rows could she make?",
+    "prompt_tokens": 277,
+    "output": "Here is the SMT-LIB 2 code that describes the problem:\n\n```smt2\n(declare-const pencils Int)\n(declare-const crayons Int)\n(declare-const rows Int)\n(declare-const pencils_per_row Int)\n\n(assert (= pencils 35))\n(assert (= crayons 7))\n(assert (= pencils_per_row 5))\n\n(assert (>= pencils (* rows pencils_per_row)))\n(assert (= rows (div (+ pencils (* crayons 2)) pencils_per_row)))\n\n(declare-const answer Int)\n(assert (= answer rows))\n```\n\nThis code declares four constants: `pencils`, `crayons`, `rows`, and `pencils_per_row`. It then asserts that the number of pencils is 35, the number of crayons is 7, and that there are 5 pencils in each row. It also asserts that the total number of pencils is at least the product of the number of rows and the number of pencils per row. Finally, it declares a constant `answer` and asserts that this constant is equal to the number of rows.\n",
+    "out_tokens": [
+     301
+    ],
+    "finish": [
+     "stop"
+    ]
+   }
+  ]
+ }
+}
