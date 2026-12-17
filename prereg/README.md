@@ -8,6 +8,7 @@ Each file was written before the run it registers. Outcomes, including every fal
 | P4, GSM-Symbolic main | `PREREG_weak_to_strong_gsm_symbolic__gsm_symbolic_main.md` | 2026-08-11 00:29:12 IST | `8459abaa31445600…` | The P4 text for GSM-Symbolic main |
 | P4, GSM-Symbolic p2 | `PREREG_weak_to_strong_gsm_symbolic__gsm_symbolic_p2.md` | 2026-08-11 03:30:50 IST | `8e79c462829df5f2…` | The P4 text for p2 |
 | P4, GSM-Symbolic p1 | `PREREG_weak_to_strong_gsm_symbolic.md` | 2026-08-12 02:10:41 IST | `733fc6dab4b15e7c…` | The P4 text for p1 |
+| P6 | `ADJUDICATION_PROTOCOL.md` | 2026-08-14 05:36:02 IST, before any sealed case was opened | `fb5a88248e113070…` (full hash in the `.sha256` file) | Blinded adjudication of certified-wrong (CW) cases: wrong answers certified by the pair t1×t2 or by k≥2 of t1–t6 (not the paper's k≥3 over t1, t2, t3, t6), against two controls, wrong answers the rule abstained on and certified right answers. Categories D (pipeline artifact), A (arithmetic defect), B (ambiguity) and C (model error, the default); A and B count only with a written derivation. Templates 76, 32 and 33 and 3 SVAMP cases, inspected earlier, are kept out of any rate offered as evidence. Prediction: an A-or-B share of 0.70 among CW against 0.15 among abstained-wrong cases, one row per case classified; falsified if the difference is below 20 pp, if one-sided Fisher exact p > 0.05, or if more than 10% of certified right answers are A or B |
 | P7 | `PREREG_verifier_ceiling.md` | 2026-10-23 | `f6dfbdd8f03a7677…` (full hash in the `.sha256` file) | Verifier-ceiling analyses on existing artifacts |
 | P7 amendment 1 | `PREREG_verifier_ceiling_amendment1.md` | 2026-10-25; A5 added 2026-11-03 | `bb2098d54b277199…` (full hash in the `.sha256` file) | G0.3 becomes a reported diagnostic; H5 becomes descriptive; H3a is the only primary test, at one-sided 0.025; when Phase 2 starts; GSM8K-Platinum check (S8); certified-correct faithfulness sample (S9) |
 | BoN judge completion | `PREREG_judge_gsm_symbolic_completion.md` | 2026-12-03 12:59 IST | `2e630953e7ad36c7…` (full hash in the `.sha256` file) | Judge every GSM-Symbolic problem left beyond the August 10-per-template best-of-8 sample (main 911, p1 1,621, p2 1,487) with the same model id, prompt and settings; exact best-of-8 and headroom recovered, descriptive |
@@ -21,6 +22,10 @@ Each file was written before the run it registers. Outcomes, including every fal
 - The P4 files were written to dated files outside the pipeline's regenerable output folder and were not under version control.
 - So their written-at times are self-reported. Each file's filesystem modification time matches the time it states.
 - The P4 files were committed here on 24 Oct 2026, after their runs.
+- P6 was committed to a local git repository, never public, at 05:58:32 IST on 14 Aug 2026, 22 minutes after it was written: commit `50eee3e`, message "adjudication protocol, pre-registered". That commit holds only this file, and the file here is byte for byte its blob (`6ee40684`). It was committed here on 17 Dec 2026, after its runs.
+- P6 fixes the categories, blinding, control groups and test, but not which datasets or how many cases. Two rounds ran under it (times are the files' modification times):
+  - 14 Aug 2026, 06:26–06:36 IST: 15 cases, all from GSM-Symbolic main, the only dataset whose files were in that folder. They were classified and scored before the second round was drawn.
+  - 23–24 Aug 2026: 72 cases from all six datasets, listed for classification at 20:58 IST on 23 Aug and scored at 17:43 IST on 24 Aug. The scored set is the listed one, in the same order. 2 of the 14 Aug cases recur in it, with the same verdicts.
 - P7 was committed here before its analysis ran: commit 7a7856f, 23 Oct 2026.
 - P7 amendment 1 was committed after Phase 0/1, and before any Phase 2 packet, LLM first pass or faithfulness verdict existed and before the A5 sample was drawn: commit 8d7fa9a, 3 Nov 2026.
 - The BoN judge completion was written at 12:59 IST on 3 Dec 2026 and committed as 10410d1 the same day, before any judge call beyond the August sample. The 8 failed August p2 calls it retries first ran in between (12:59–13:02 IST); they sit inside the August sample. The completion's calls ran 13:17–22:23 IST the same day, in two runs; the results are in `CORRECTIONS.md` (3 Dec 2026).
@@ -37,4 +42,4 @@ Each file was written before the run it registers. Outcomes, including every fal
 - The GSM-Symbolic files register `thinking=max`, but the runs used `high`.
 - The GSM-Symbolic files copy the P4 text verbatim, including its references to GSM-Hard, and name t1–t6 instead of the four translators used.
 
-The other registrations, including P5 (decorrelation) and P6 (adjudication), will be added here once they are located.
+The other registrations, including P5 (decorrelation), will be added here once they are located.
