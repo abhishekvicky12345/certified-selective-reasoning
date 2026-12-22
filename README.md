@@ -6,6 +6,8 @@ This repo holds the code, data-processing scripts and results for a small solo r
 
 Short version of what we found: **the idea we started with did not work.** We say so openly below, and we show what *is* true instead.
 
+> **Note, 22 December 2026.** This page describes the project as of 17 August 2026, and its numbers have not been updated since. Later corrections are in [`CORRECTIONS.md`](CORRECTIONS.md), the outcomes of later registered runs are in [`RESULTS.md`](RESULTS.md), and the registrations are in [`prereg/`](prereg/). Where this page disagrees with those files, go by them.
+
 ---
 
 
@@ -135,7 +137,7 @@ And one **mechanism**, which was the actual point of the project:
 
 > *Translators from different model families make different mistakes. So if two translators from different families both certify an answer, that agreement is strong evidence. Same-family translators would fail together and their agreement would be worth much less.*
 
-That mechanism is the reason the word "decorrelated" is in the title.
+That mechanism is the reason the word "decorrelated" was in the paper's first title.
 
 **It is wrong.** See the next section.
 
@@ -658,15 +660,17 @@ Listing this because a negative result is only worth anything if the process beh
 
 ## 16. Citing / contact / licence
 
-**Paper:** *Certified Selective Reasoning: Decorrelated Neuro-Symbolic Verification with Distribution-Free Guarantees*
-Under submission, MATH-AI @ NeurIPS 2026. A preprint will be posted to arXiv around October 2026.
+**Paper:** *What Autoformalize-and-Verify Buys: Empirical Stability of Certified Error Across Generator Swaps*
+Accepted at the VeriCodeGen: AI for Verifiable Coding workshop, NeurIPS 2026 (non-archival): [OpenReview](https://openreview.net/forum?id=ZwZccAlNNE).
 
 ```bibtex
 @misc{certified-selective-reasoning-2026,
-  author = {Abhishek},
-  title  = {Certified Selective Reasoning: Decorrelated Neuro-Symbolic
-            Verification with Distribution-Free Guarantees},
+  author = {Abhishek Kumar},
+  title  = {What Autoformalize-and-Verify Buys: Empirical Stability of
+            Certified Error Across Generator Swaps},
   year   = {2026},
+  note   = {VeriCodeGen: AI for Verifiable Coding workshop, NeurIPS 2026 (non-archival)},
+  url    = {https://openreview.net/forum?id=ZwZccAlNNE},
 }
 ```
 
@@ -678,4 +682,4 @@ Under submission, MATH-AI @ NeurIPS 2026. A preprint will be posted to arXiv aro
 
 ---
 
-*Last updated: 17 August 2026*
+*Numbers last updated: 17 August 2026. Paper details and the note at the top: 22 December 2026.*
