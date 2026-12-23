@@ -38,6 +38,7 @@ Each file was written before the run it registers. Outcomes, including every fal
 - P8 was drafted on 2 Dec 2026 and committed as 18fe3d2 at 18:39 IST on 16 Dec 2026, before any output from t1A or t3L existed.
 - P8's t3L rows were written from about 20:35 to 21:27 IST and its t1A rows from 23:31 to 23:50 IST on 16 Dec 2026. t1A ran just before its registered 17–19 Dec window, off-peak, with nothing else changed. The analysis ran at 23:52 IST the same day. The per-problem archive it sealed (C3) has sha256 `758ec8c32c3c68bc5aa4c54392561932fa010a4f0df0c5173f4f6edc9f9ead96` and stays closed until the Phase 2 verdicts lock.
 - P12 was committed as 0521b0e at 09:33 IST on 22 Dec 2026, with its test code, before any direct answer from its eight models existed.
+- P7's Phase 2 verdict sheet was locked at 13:04 IST on 23 Dec 2026, sha256 `25106d6d2c4c17e128f375d88c990257621e7bae14552045e33f7480188e040e`. The author rated 165 problems on 22 Dec after an LLM first pass, and his 21 verdicts from October stand (B4). `p7_phase2_analysis.ipynb` (sha256 `68bfc27778bd3278…`), which runs H3a and the secondary analyses S1–S5 and S7, was written after the lock and tested on made-up labels. It was committed before any of those 165 verdicts was joined with a generator's answers.
 
 **Deviations from P4**, disclosed in the paper:
 - No registration names a gating rule; the headline rule, k≥3 over t1/t2/t3/t6, was chosen after the runs.
